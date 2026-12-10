@@ -59,3 +59,31 @@ from p full outer join o
   on p.bu = o.bu and upper(trim(p.plcy_nbr)) = upper(trim(o.plcy_nbr))
 group by 1
 order by abs(sum(coalesce(p.prime_gwp,0) - coalesce(o.oasis_gwp,0))) desc;
+
+
+
+-- third query 
+
+%sql
+select
+case when upper(obu_nme) like '%PROGRAM%'
+  then 'C. [EFO] Programs Adjustments Data'
+  else 'D. [EFO] Adjustments Data' end as bridging_items,
+sub_category, src_sys_nme, uw_unit, Profile_Validity,
+obu_chartf_cd, obu_nme, bus_unit_chartf_cd, bus_unit_nme, RIType,
+Vena_Accident_Year, chartf_uw_year,
+'B. Business Addition' as Bridge,
+'Missing Manual Adjustments in PriME' as Sub_Bridge,
+case when RIType = 'GRS' then 'Gross' else 'Ceded' end as Gross_Ceded_Indicator,
+metric_cd as Paid_Case_Indicator,
+-Amount / 1000000 as Absolute_Amount,
+Amount / 1000000 as Recon_Amount,
+uw_unit as OBU_UW_Unit_Name,
+lgl_enty_cd as Legal_Entity,
+grouped_region as Grouped_Region,
+trans_fin_type_sub_cd,
+trans_fin_type_sub_descr
+from oasis_source_data
+where sub_category not like 'Data coming%'
+  and sub_category not like '%XLLM data%';
+
