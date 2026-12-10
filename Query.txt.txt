@@ -1,0 +1,44 @@
+%sql
+with p as (
+select cd.bus_unit_chartf_cd as bu, ppm.plcy_nbr,
+sum(pts.sum_act_usd_amt * gwp_multiplier) / 1000000 as prime_gwp
+from axiom_etl_prd_lpl.prime_core.current_policy_transaction_summary pts
+left join axiom_etl_prd_lpl.prime_core.current_coverage_detail cd
+on pts.plcy_id = cd.plcy_id and pts.cvrg_id = cd.cvrg_id
+and pts.plcy_cvrg_grp_id = cd.plcy_cvrg_grp_id and pts.org_lob_id = cd.org_lob_id
+and pts.risk_loc_id = cd.risk_loc_id and pts.org_uw_id = cd.org_uw_id
+and pts.rclass_id = cd.rclass_id
+left join axiom_etl_prd_lpl.prime_core.current_policy ppm on pts.plcy_id = ppm.plcy_id
+where cd.bus_unit_chartf_cd in ('72010', '73010')
+and upper(cd.uw_oper_bus_unit_nme) = 'NA - PROGRAMS'
+and ppm.plcy_exclude_ind = 0 and pts.trans_exclude_ind = 0
+and ifnull(pts.acctg_pd_year,1900)*100 + ifnull(pts.acctg_pd_month,1) <= 202608
+and pts.plcy_uw_year >= 2015
+group by all
+),
+o as (
+select s.bus_unit_chartf_cd as bu, s.plcy_nbr,
+sum(s.assigned_amt * s.natural_sign_positive_multiplier) / 1000000 as oasis_gwp
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings s
+join (select profile_id, premexclude
+from edw_sisad_prd_lpl.oasis_app_config_lz.vena_v2001_profile_mapping
+where res_qtr = 4 and res_year = 2026 and active_flag = 1 and val_flag = 1) v
+on upper(s.profile_name) = upper(v.profile_id)
+where s.dim_src_key = 1
+and upper(s.src_sys_nme) not like '%WEB ADI%'
+and upper(s.src_sys_nme) not like '%MANUAL%'
+and s.bus_unit_chartf_cd in ('72010', '73010')
+and upper(s.obu_nme) = 'NA - PROGRAMS'
+and upper(s.metric_cd) = 'GWP'
+and s.chartf_uw_year >= 2015
+and v.premexclude <> 0
+group by all
+)
+select coalesce(p.bu, o.bu) as bu,
+coalesce(p.plcy_nbr, o.plcy_nbr) as plcy_nbr,
+p.prime_gwp, o.oasis_gwp,
+coalesce(p.prime_gwp,0) - coalesce(o.oasis_gwp,0) as gap
+from p full outer join o
+on p.bu = o.bu and upper(trim(p.plcy_nbr)) = upper(trim(o.plcy_nbr))
+order by abs(coalesce(p.prime_gwp,0) - coalesce(o.oasis_gwp,0)) desc
+limit 20;
