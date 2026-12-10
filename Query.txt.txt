@@ -87,3 +87,54 @@ from oasis_source_data
 where sub_category not like 'Data coming%'
   and sub_category not like '%XLLM data%';
 
+
+
+
+-- fourth query
+
+%sql
+with b as (
+  select s.*, v.uw_unit as v_uw_unit, v.profile_validity, v.premexclude,
+    s.assigned_amt * s.natural_sign_positive_multiplier as amt,
+    case when upper(s.obu_nme) like '%PROGRAM%' then 1 else 0 end as is_prog,
+    case when upper(s.src_sys_nme) like '%WEB ADI%' or upper(s.src_sys_nme) like '%MANUAL%' then 1 else 0 end as is_mas
+  from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings s
+  left join (select profile_id, uw_unit, 'Valid Profile' as profile_validity, premexclude
+    from edw_sisad_prd_lpl.oasis_app_config_lz.vena_v2001_profile_mapping
+    where res_qtr = 4 and res_year = 2026 and active_flag = 1 and val_flag = 1) v
+    on upper(s.profile_name) = upper(v.profile_id)
+  where upper(s.metric_cd) = 'GWP'
+    and s.chartf_uw_year >= 2015
+    and v.premexclude <> 0
+)
+select
+  case when is_prog = 1 then 'C. [EFO] Programs Adjustments Data'
+       else 'D. [EFO] Adjustments Data' end as bridging_items,
+  case when is_mas = 1 then 'Exclusion of data through MAS'
+       when dim_src_key = 5 then 'Exclusion of data through Static Adjustments (dim_src_key = 5)'
+       else 'Exclusion of data through Static Adjustments (dim_src_key = 4)' end as sub_category,
+  src_sys_nme, v_uw_unit as uw_unit,
+  coalesce(profile_validity, 'Invalid Profile') as Profile_Validity,
+  obu_chartf_cd, obu_nme, bus_unit_chartf_cd, bus_unit_nme, RIType,
+  Vena_Accident_Year, chartf_uw_year,
+  'B. Business Addition' as Bridge,
+  'Missing Adjustments in PriME' as Sub_Bridge,
+  case when RIType = 'GRS' then 'Gross' else 'Ceded' end as Gross_Ceded_Indicator,
+  metric_cd as Paid_Case_Indicator,
+  -sum(amt) / 1000000 as Absolute_Amount,
+  sum(amt) / 1000000 as Recon_Amount,
+  v_uw_unit as OBU_UW_Unit_Name,
+  lgl_enty_cd as Legal_Entity,
+  grouped_region as Grouped_Region,
+  trans_fin_type_sub_cd, trans_fin_type_sub_descr
+from b
+where (dim_src_key in (4, 5) or is_mas = 1)
+  and not (is_mas = 0 and dim_src_key = 5 and is_prog = 0 and bus_unit_chartf_cd like '5%')
+  and not (is_mas = 0 and dim_src_key = 4 and is_prog = 1
+           and upper(static_adjustments_descr) = 'APCO ADJUSTMENTS')
+  and not (is_mas = 0 and dim_src_key = 4 and is_prog = 0
+           and upper(src_sys_nme) = 'PROCEDE - US GENIUS STATIC ADJUSTMENTS'
+           and obu_chartf_cd in ('01105', '01116')
+           and acctg_pd_key_actuarial_adjusted <= 200912)
+group by all
+having sum(amt) <> 0;
