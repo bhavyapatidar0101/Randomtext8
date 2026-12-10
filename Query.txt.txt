@@ -42,3 +42,20 @@ from p full outer join o
 on p.bu = o.bu and upper(trim(p.plcy_nbr)) = upper(trim(o.plcy_nbr))
 order by abs(coalesce(p.prime_gwp,0) - coalesce(o.oasis_gwp,0)) desc
 limit 20;
+
+
+
+
+
+
+
+-- Second query
+
+select left(coalesce(p.plcy_nbr, o.plcy_nbr), 3) as prefix,
+  sum(coalesce(p.prime_gwp,0)) as prime_gwp,
+  sum(coalesce(o.oasis_gwp,0)) as oasis_gwp,
+  sum(coalesce(p.prime_gwp,0) - coalesce(o.oasis_gwp,0)) as gap
+from p full outer join o
+  on p.bu = o.bu and upper(trim(p.plcy_nbr)) = upper(trim(o.plcy_nbr))
+group by 1
+order by abs(sum(coalesce(p.prime_gwp,0) - coalesce(o.oasis_gwp,0))) desc;
