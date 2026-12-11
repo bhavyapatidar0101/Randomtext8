@@ -138,3 +138,32 @@ where (dim_src_key in (4, 5) or is_mas = 1)
            and acctg_pd_key_actuarial_adjusted <= 200912)
 group by all
 having sum(amt) <> 0;
+
+
+
+11dec - 1st query 
+
+select
+'J. [IFC] Inclusion of Excluded Programs Conformance Data' as bridging_items,
+'Gross Data coming through Conformance for excluded Programs data' as sub_category,
+src.src_sys_nme,
+org.uw_unit_nme as uw_unit,
+'Valid Profile' as Profile_Validity,
+obu.obu_chartf_cd,
+obu.obu_nme,
+bu.bus_unit_chartf_cd,
+bu.bus_unit_nme,
+'GRS' as RIType,
+chartf_uw_year as Vena_Accident_Year,
+chartf_uw_year,
+'C. Business Removal' as Bridge,
+'Programs Conformance missing in OASIS' as Sub_Bridge,
+'Gross' as Gross_Ceded_Indicator,
+'GWP' as Paid_Case_Indicator,
+sum(ptd.ptd_orig_amt) / 1000000 as Absolute_Amount,
+-sum(ptd.ptd_orig_amt) / 1000000 as Recon_Amount,
+org.uw_unit_nme as OBU_UW_Unit_Name,
+null as Legal_Entity,
+null as Grouped_Region,
+fin.trans_fin_type_sub_cd,
+fin.trans_fin_type_sub_descr
