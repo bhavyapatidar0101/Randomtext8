@@ -423,3 +423,24 @@ from axiom_etl_prd_lpl.prime_core
 group by 1, 2, 3, 4
 order by 1;
 
+
+next query
+
+%sql
+select s.obu_nme, s.chartf_uw_year, s.dim_src_key, s.src_sys_nme,
+       s.profile_name,
+       v.profile_id is not null as profile_found,
+       v.premexclude,
+       count(*) as rows_cnt,
+       sum(s.assigned_amt * s.natural_sign_positive_multiplier) / 1000000 as gwp_millions
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings s
+left join (select profile_id, premexclude
+           from edw_sisad_prd_lpl.oasis_app_config_lz.vena_v2001_profile_mapping
+           where res_qtr = 4 and res_year = 2026 and active_flag = 1 and val_flag = 1) v
+  on upper(s.profile_name) = upper(v.profile_id)
+where s.bus_unit_chartf_cd = '13210'
+  and upper(s.obu_nme) in ('SP - ASB ART', 'SP - ASB PRIVATE CLIENTS')
+  and upper(s.metric_cd) = 'GWP'
+group by all
+order by s.obu_nme, s.chartf_uw_year;
+
