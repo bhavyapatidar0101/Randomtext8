@@ -380,3 +380,25 @@ where o.plcy_nbr is null
 order by p.prime_gwp desc
 limit 20;
 
+
+——
+%sql
+select pts.plcy_uw_year,
+       case when pts.acctg_pd_year is null then 'NO ACCTG PERIOD'
+            else cast(pts.acctg_pd_year * 100 + pts.acctg_pd_month as string) end as acctg_pd,
+       count(*) as rows_cnt,
+       sum(pts.sum_act_usd_amt * gwp_multiplier) / 1000000 as prime_gwp
+from axiom_etl_prd_lpl.prime_core.current_policy_transaction_summary pts
+left join axiom_etl_prd_lpl.prime_core.current_coverage_detail cd
+  on pts.plcy_id = cd.plcy_id and pts.cvrg_id = cd.cvrg_id
+ and pts.plcy_cvrg_grp_id = cd.plcy_cvrg_grp_id and pts.org_lob_id = cd.org_lob_id
+ and pts.risk_loc_id = cd.risk_loc_id and pts.org_uw_id = cd.org_uw_id
+ and pts.rclass_id = cd.rclass_id
+left join axiom_etl_prd_lpl.prime_core.current_policy ppm on pts.plcy_id = ppm.plcy_id
+where cd.bus_unit_chartf_cd is null
+  and ppm.plcy_exclude_ind = 0 and pts.trans_exclude_ind = 0
+  and ifnull(pts.acctg_pd_year,1900)*100 + ifnull(pts.acctg_pd_month,1) <= 202608
+  and pts.plcy_uw_year >= 2015
+group by all
+order by prime_gwp desc;
+
