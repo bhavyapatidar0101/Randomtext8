@@ -374,4 +374,9 @@ group by all
 order by prime_gwp desc;
 
 
+select p.plcy_nbr, p.src_sys_nme, p.plcy_uw_year, p.prime_gwp
+from p left join o on upper(trim(p.plcy_nbr)) = upper(trim(o.plcy_nbr))
+where o.plcy_nbr is null
+order by p.prime_gwp desc
+limit 20;
 
