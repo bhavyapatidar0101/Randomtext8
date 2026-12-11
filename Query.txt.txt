@@ -444,3 +444,49 @@ where s.bus_unit_chartf_cd = '13210'
 group by all
 order by s.obu_nme, s.chartf_uw_year;
 
+
+**Why we ran it:** to check whether the missing ASB premium for 13210 is (a) not in OASIS at all, or (b) in OASIS but removed by our filters (profile join and premexclude).
+
+**What it shows:**
+
+1. **The data is in OASIS.** There are lots of rows, all CH GENIUS, normal feed (dim_src_key 1), profiles FAS_Art_… and PC_High-Net…/PC_Motor…, for every year 2015–2021.
+2. **Our filters aren't the cause.** Every row has **profile_found = TRUE** and **premexclude = 1**, so cell 1 keeps all of them. Nothing is being dropped.
+3. **The amounts are close to zero.** Huge row counts come with almost no premium:
+   - ASB Private Clients 2020: **13,082 rows, amount 0**
+   - ASB Private Clients 2018: 3,966 rows, only 7.37
+   - ASB Art 2020: 784 rows, amount 0
+   - Adding it up gives ASB Art about 2.7 and Private Clients about 13.8, which matches the pivot exactly.
+
+**In plain words:** OASIS has the same policies and transactions as PriME for these years, but the **GWP value on them is zero or nearly zero**. PriME carries the full premium (about 135 and 116), while OASIS carries the records with almost no money. So it isn't missing data or a filter problem. It's **how the amount is stored in OASIS** for these rows.
+
+**Why the amount could be zero (one more check):**
+- `natural_sign_positive_multiplier` may be **0** on these rows, which wipes out the amount.
+- Or the rows are **+ and − pairs** (booked and reversed) that cancel out.
+- Or the premium sits under **another metric_cd**, not GWP.
+
+**Next query (same filters, adds the raw amount and the multiplier):**
+
+```sql
+%sql
+select s.obu_nme, s.metric_cd, s.natural_sign_positive_multiplier as mult,
+       count(*) as rows_cnt,
+       sum(s.assigned_amt) / 1000000 as raw_amt_millions,
+       sum(abs(s.assigned_amt)) / 1000000 as abs_amt_millions,
+       sum(s.assigned_amt * s.natural_sign_positive_multiplier) / 1000000 as gwp_millions
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings s
+where s.bus_unit_chartf_cd = '13210'
+  and upper(s.obu_nme) in ('SP - ASB ART', 'SP - ASB PRIVATE CLIENTS')
+  and s.chartf_uw_year between 2015 and 2020
+group by all
+order by s.obu_nme, abs_amt_millions desc;
+```
+
+**How to read it:**
+- **mult = 0 with a big raw_amt:** the multiplier is zeroing out the premium.
+- **raw_amt about 0 but abs_amt big:** the amounts are booked and reversed, so they cancel.
+- **A big amount on another metric_cd:** the premium is coded differently in OASIS.
+
+**Message for Jayesh:**
+
+> Pulled the raw OASIS rows for BU 13210, ASB Art/Private Clients, GWP. The data is there (thousands of rows for 2015–2021, CH GENIUS, door 1) and all profiles are found with premexclude = 1, so our filters aren't dropping anything. But the GWP amount on these rows is ~0 (e.g. PC 2020: 13,082 rows, 0 amount). So OASIS has the transactions but not the premium value. Checking whether it's the multiplier, offsetting entries, or a different metric code.
+
