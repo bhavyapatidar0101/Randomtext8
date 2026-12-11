@@ -292,3 +292,47 @@ from p left join o on upper(trim(p.plcy_nbr)) = upper(trim(o.plcy_nbr))
 group by all
 order by prime_gwp desc;
 
+-----------
+
+Subject: Comp-off request for Friday, 18 Dec – extra hours this week (KT + OASIS vs PriME recon)
+
+Hi [Manager's name],
+
+As discussed on our call, I'm sharing a summary of the extra hours I worked this week (7–11 Dec) so I could deliver both the KT and the OASIS vs PriME GWP reconciliation.
+
+How my day has been split:
+- ~1 hour: KT sessions with the application team
+- ~1 hour: supporting Abhishek on his doubts and actions, on and off through the day
+- Remaining time: the OASIS vs PriME recon
+
+Because KT and support took about 2 hours of the regular day, I worked roughly 2 extra hours each day on the recon. That comes to about 11 extra hours this week:
+
+Monday (~2 hrs)
+- Understood the recon scope, insurance terms and data flow (Conformance → SISAD → OASIS and AXIOM → PriME)
+- Mapped the comparison attributes between OASIS and PriME and followed up on RO2 access
+- Went through Jayesh's reserving bridge queries (OASIS source, AIR, Programs and other adjustments)
+
+Tuesday (~2 hrs)
+- Built and ran the OASIS and PriME GWP queries in Databricks at the agreed grain, with the Aug 2026 cut-off
+- Created the combined data sheet and the recon pivot in Excel and identified the first overall gap by business unit
+
+Wednesday (~2.5 hrs)
+- Added the adjustments bridging (Programs and other adjustments, MAS) to the recon
+- Investigated the gaps in BUs 72010 and 73010. Both are now close to zero, and the remaining difference is explained (Concept One reclass, Programs conformance)
+
+Thursday (~2.5 hrs)
+- Integrated Jayesh's Programs conformance query and aligned it to the recon's 23-column layout
+- Found that the AXA static adjustments (BUs 910xx) were being counted twice and raised it with Jayesh
+- Created Combined V2 / Recon V2 so the original version stays intact
+
+Friday (~2 hrs)
+- Validated BU 91004 against OASIS: more than 99.99% of the PriME premium is not in OASIS. Added it as a Business Removal line, as agreed with Jayesh
+- Removed the AXA static adjustments in V2, added slicers (valid profiles only) and brought the gap down further
+- Started looking at the multipliers needed for the GEP recon
+
+Total: ~11 extra hours
+
+To compensate, I'd like to take a comp-off on Friday, 18 December 2026. I'll make sure the recon status and any open points are handed over before then. Kindly approve.
+
+Thanks and regards,
+Shiwani
