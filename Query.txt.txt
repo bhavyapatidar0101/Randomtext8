@@ -167,3 +167,48 @@ null as Legal_Entity,
 null as Grouped_Region,
 fin.trans_fin_type_sub_cd,
 fin.trans_fin_type_sub_descr
+
+
+
+-- 2nd query
+
+%sql
+SELECT
+'N. [EFP] BU 91004 Exclusions' AS bridging_items,
+'BU 91004 excluded from OASIS' AS sub_category,
+ppm.src_sys_nme,
+cd.uw_unit_nme AS uw_unit,
+CASE WHEN ppm.plcy_exclude_ind = 0 AND pts.trans_exclude_ind = 0
+  THEN 'Valid Profile' ELSE 'Invalid Profile' END AS Profile_Validity,
+cd.uw_oper_bus_unit_cd AS obu_chartf_cd,
+cd.uw_oper_bus_unit_nme AS obu_nme,
+cd.bus_unit_chartf_cd,
+cd.bus_unit_nme,
+'GRS' AS RIType,
+pts.plcy_uw_year AS Vena_Accident_Year,
+pts.plcy_uw_year AS chartf_uw_year,
+'C. Business Removal' AS Bridge,
+'Known Exclusion' AS Sub_Bridge,
+'Gross' AS Gross_Ceded_Indicator,
+'GWP' AS Paid_Case_Indicator,
+SUM(pts.sum_act_usd_amt * gwp_multiplier) / 1000000 AS Absolute_Amount,
+-SUM(pts.sum_act_usd_amt * gwp_multiplier) / 1000000 AS Recon_Amount,
+cd.uw_unit_nme AS OBU_UW_Unit_Name,
+cd.lgl_enty_cd AS Legal_Entity,
+cd.bu_region_nme AS Grouped_Region,
+pts.trans_fin_type_sub_cd,
+pts.trans_fin_type_sub_descr
+FROM axiom_etl_prd_lpl.prime_core.current_policy_transaction_summary pts
+LEFT JOIN axiom_etl_prd_lpl.prime_core.current_coverage_detail cd
+  ON pts.plcy_id = cd.plcy_id AND pts.cvrg_id = cd.cvrg_id
+  AND pts.plcy_cvrg_grp_id = cd.plcy_cvrg_grp_id AND pts.org_lob_id = cd.org_lob_id
+  AND pts.risk_loc_id = cd.risk_loc_id AND pts.org_uw_id = cd.org_uw_id
+  AND pts.rclass_id = cd.rclass_id
+LEFT JOIN axiom_etl_prd_lpl.prime_core.current_policy ppm
+  ON pts.plcy_id = ppm.plcy_id
+WHERE cd.bus_unit_chartf_cd = '91004'
+  AND ifnull(pts.acctg_pd_year,1900)*100 + ifnull(pts.acctg_pd_month,1) <= 202608
+  AND pts.plcy_uw_year >= 2015
+GROUP BY ALL
+HAVING SUM(pts.sum_act_usd_amt * gwp_multiplier) <> 0;
+
