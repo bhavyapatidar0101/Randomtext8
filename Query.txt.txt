@@ -402,3 +402,13 @@ where cd.bus_unit_chartf_cd is null
 group by all
 order by prime_gwp desc;
 
+
+———
+select table_name, column_name
+from axiom_etl_prd_lpl.information_schema.columns
+where table_schema = 'prime_core'
+and (lower(column_name) like '%mult%'
+  or lower(column_name) like '%earn%'
+  or lower(column_name) like '%gep%')
+order by 1, 2;
+
