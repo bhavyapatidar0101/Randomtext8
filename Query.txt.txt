@@ -412,3 +412,14 @@ and (lower(column_name) like '%mult%'
   or lower(column_name) like '%gep%')
 order by 1, 2;
 
+
+select trans_fin_type_sub_cd,
+  gwp_multiplier, ep_multiplier,
+  unearned_prem_multiplier,
+  count(*) as cnt,
+  sum(sum_act_usd_amt)/1e6 as amt_m
+from axiom_etl_prd_lpl.prime_core
+  .current_policy_transaction_summary
+group by 1, 2, 3, 4
+order by 1;
+
