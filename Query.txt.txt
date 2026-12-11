@@ -490,3 +490,15 @@ order by s.obu_nme, abs_amt_millions desc;
 
 > Pulled the raw OASIS rows for BU 13210, ASB Art/Private Clients, GWP. The data is there (thousands of rows for 2015–2021, CH GENIUS, door 1) and all profiles are found with premexclude = 1, so our filters aren't dropping anything. But the GWP amount on these rows is ~0 (e.g. PC 2020: 13,082 rows, 0 amount). So OASIS has the transactions but not the premium value. Checking whether it's the multiplier, offsetting entries, or a different metric code.
 
+%sql
+select s.obu_nme, s.metric_cd, s.natural_sign_positive_multiplier as mult,
+       count(*) as rows_cnt,
+       sum(s.assigned_amt) / 1000000 as raw_amt_millions,
+       sum(abs(s.assigned_amt)) / 1000000 as abs_amt_millions,
+       sum(s.assigned_amt * s.natural_sign_positive_multiplier) / 1000000 as gwp_millions
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings s
+where s.bus_unit_chartf_cd = '13210'
+  and upper(s.obu_nme) in ('SP - ASB ART', 'SP - ASB PRIVATE CLIENTS')
+  and s.chartf_uw_year between 2015 and 2020
+group by all
+order by s.obu_nme, abs_amt_millions desc;
