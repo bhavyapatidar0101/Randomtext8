@@ -502,3 +502,26 @@ where s.bus_unit_chartf_cd = '13210'
   and s.chartf_uw_year between 2015 and 2020
 group by all
 order by s.obu_nme, abs_amt_millions desc;
+
+new query—————
+
+%sql
+select bridging_items, sub_category, src_sys_nme, uw_unit, Profile_Validity,
+       obu_chartf_cd, obu_nme, bus_unit_chartf_cd, bus_unit_nme, RIType,
+       Vena_Accident_Year, chartf_uw_year,
+       'B. Business Addition' as Bridge,
+       'Missing Manual Adjustments in PriME' as Sub_Bridge,
+       case when RIType = 'GRS' then 'Gross' else 'Ceded' end as Gross_Ceded_Indicator,
+       metric_cd as Paid_Case_Indicator,
+       -Amount / 1000000 as Absolute_Amount,
+       Amount / 1000000 as Recon_Amount,
+       uw_unit as OBU_UW_Unit_Name,
+       null as Legal_Entity,
+       null as Grouped_Region,
+       null as trans_fin_type_sub_cd,
+       null as trans_fin_type_sub_descr
+from (
+  select * from exclusion_of_programs_adj_from_oasis
+  union all
+  select * from exclusion_of_adjustments_data_from_oasis
+);
