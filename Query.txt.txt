@@ -672,3 +672,8 @@ from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings
 where plcy_nbr in ('AT00030752LI26A','AU00013858EO26A','AU00015880MA26A','ES00010877EO26A','US00157344SP26A','ES00021276LI25A','BE00002928LI26A','ES00026494EO26A','US00142705EO26A','ES00033578PR25A')
 group by all
 order by plcy_nbr;
+
+
+
+
+For AP3 I took the top 10 PriME null-BU policies (by GWP) that are also in OASIS and checked their BU in OASIS. All 10 have a proper BU in OASIS: 13221 (Austria), 13222 (Australia), 13227 (Spain), 13246 (Belgium) and 72020 (Indian Harbor). 7 of 10 match PriME in amount, so the null is a missing BU mapping in PriME, not missing premium. Two policies (ES00010877EO26A, BE00002928LI26A) show higher GWP in OASIS, which I'm confirming with the GWP and period filters applied.
