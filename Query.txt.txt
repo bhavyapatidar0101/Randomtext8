@@ -6,7 +6,7 @@ from axiom_etl_prd_lpl.prime_core.current_policy_transaction_summary pts
 left join axiom_etl_prd_lpl.prime_core.current_coverage_detail cd
 on pts.plcy_id = cd.plcy_id and pts.cvrg_id = cd.cvrg_id
 and pts.plcy_cvrg_grp_id = cd.plcy_cvrg_grp_id and pts.org_lob_id = cd.org_lob_id
-and pts.risk_loc_id = cd.risk_loc_id and pts.org_uw_id = cd.org_uw_id
+and pts.risk_loc_id re= cd.risk_loc_id and pts.org_uw_id = cd.org_uw_id
 and pts.rclass_id = cd.rclass_id
 left join axiom_etl_prd_lpl.prime_core.current_policy ppm on pts.plcy_id = ppm.plcy_id
 where cd.bus_unit_chartf_cd in ('72010', '73010')
@@ -650,4 +650,12 @@ and (lower(column_name) like '%cur%'
   or lower(column_name) like '%rate%'
   or lower(column_name) like '%fx%'
   or lower(column_name) like '%amt%');
+
+
+select column_name
+from edw_sisad_prd_lpl.information_schema.columns
+where table_schema = 'oasis'
+and table_name = 'actuarial_sub_database_insurance_202608_bookings'
+and (lower(column_name) like '%clm%'
+  or lower(column_name) like '%claim%');
 
