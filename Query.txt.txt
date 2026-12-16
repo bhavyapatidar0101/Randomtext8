@@ -666,3 +666,9 @@ where table_schema = 'prime_core'
 and (lower(column_name) like '%clm%'
   or lower(column_name) like '%claim%');
 
+select plcy_nbr, obu_chartf_cd, obu_nme, bus_unit_chartf_cd, bus_unit_nme,
+sum(gwp_amt)/1000000 as oasis_gwp_m
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings
+where plcy_nbr in ('AT00030752LI26A','AU00013858EO26A','AU00015880MA26A','ES00010877EO26A','US00157344SP26A','ES00021276LI25A','BE00002928LI26A','ES00026494EO26A','US00142705EO26A','ES00033578PR25A')
+group by all
+order by plcy_nbr;
