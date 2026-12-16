@@ -677,3 +677,28 @@ order by plcy_nbr;
 
 
 For AP3 I took the top 10 PriME null-BU policies (by GWP) that are also in OASIS and checked their BU in OASIS. All 10 have a proper BU in OASIS: 13221 (Austria), 13222 (Australia), 13227 (Spain), 13246 (Belgium) and 72020 (Indian Harbor). 7 of 10 match PriME in amount, so the null is a missing BU mapping in PriME, not missing premium. Two policies (ES00010877EO26A, BE00002928LI26A) show higher GWP in OASIS, which I'm confirming with the GWP and period filters applied.
+
+
+
+SELECT 'P. PriME Source Data' AS bridging_items,
+CASE WHEN pts.trans_fin_type_sub_cd = '659'
+THEN 'Differences in Broker Fee Premiumn (X0L)'
+ELSE 'Source Data' END AS sub_category,
+ppm.src_sys_nme,
+cd.uw_unit_nme AS uw_unit,
+CASE WHEN ppm.plcy_exclude_ind = 0 AND pts.trans_exclude_ind = 0
+THEN 'Valid Profile' ELSE 'Invalid Profile' END AS Profile_Validity,
+cd.uw_oper_bus_unit_CD AS obu_chartf_cd,
+cd.uw_oper_bus_unit_nme AS obu_nme,
+cd.bus_unit_chartf_cd,
+cd.bus_unit_nme,
+'GRS' AS RIType,
+'GWP' AS metric_cd,
+ppm.plcy_nbr,
+cs.claim_nbr_src,
+pts.trans_fin_type_sub_cd,
+pts.trans_fin_type_sub_descr,
+SUM(pts.sum_act_usd_amt * gwp_multiplier) AS Amount,
+pts.plcy_uw_year AS Vena_Accident_Year,
+pts.plcy_uw_year AS chartf_uw_year,
+pts.acctg_pd_year AS dev_year
