@@ -636,3 +636,18 @@ and (lower(column_name) like '%cur%'
   or lower(column_name) like '%rate%'
   or lower(column_name) like '%fx%'
   or lower(column_name) like '%amt%');
+
+
+
+
+select column_name
+from axiom_etl_prd_lpl.information_schema.columns
+where table_schema = 'prime_core'
+and table_name = 'current_policy_transaction_summary'
+and (lower(column_name) like '%cur%'
+  or lower(column_name) like '%ccy%'
+  or lower(column_name) like '%orig%'
+  or lower(column_name) like '%rate%'
+  or lower(column_name) like '%fx%'
+  or lower(column_name) like '%amt%');
+
