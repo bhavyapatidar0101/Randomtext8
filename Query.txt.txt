@@ -659,3 +659,10 @@ and table_name = 'actuarial_sub_database_insurance_202608_bookings'
 and (lower(column_name) like '%clm%'
   or lower(column_name) like '%claim%');
 
+
+select table_name, column_name
+from axiom_etl_prd_lpl.information_schema.columns
+where table_schema = 'prime_core'
+and (lower(column_name) like '%clm%'
+  or lower(column_name) like '%claim%');
+
