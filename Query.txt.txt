@@ -621,3 +621,18 @@ sum(ptd.ptd_orig_amt) as Amount,
 chartf_uw_year as Vena_Accident_Year,
 chartf_uw_year,
 int(ptd.acctg_pd_key_actuarial_adjusted / 100) as dev_year
+
+
+
+
+
+select column_name
+from edw_sisad_prd_lpl.information_schema.columns
+where table_schema = 'oasis'
+and table_name = 'actuarial_sub_database_insurance_202608_bookings'
+and (lower(column_name) like '%cur%'
+  or lower(column_name) like '%ccy%'
+  or lower(column_name) like '%orig%'
+  or lower(column_name) like '%rate%'
+  or lower(column_name) like '%fx%'
+  or lower(column_name) like '%amt%');
