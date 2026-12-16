@@ -600,3 +600,24 @@ select case when o.plcy_nbr is null then 'Not in OASIS' else 'Found in OASIS' en
        count(*) as policies
 from p left join o on upper(trim(p.plcy_nbr)) = upper(trim(o.plcy_nbr))
 group by 1;
+
+
+
+select
+'J. [IFC] Inclusion of Excluded Programs Conformance Data' as bridging_items,
+'Gross Data coming through Conformance for excluded Programs data' as sub_category,
+src.src_sys_nme,
+org.uw_unit_nme as uw_unit,
+'Valid Profile' as Profile_Validity,
+obu.obu_chartf_cd,
+obu.obu_nme,
+bu.bus_unit_chartf_cd,
+bu.bus_unit_nme,
+'GRS' as RIType,
+'GWP' as metric_cd,
+fin.trans_fin_type_sub_cd,
+fin.trans_fin_type_sub_descr,
+sum(ptd.ptd_orig_amt) as Amount,
+chartf_uw_year as Vena_Accident_Year,
+chartf_uw_year,
+int(ptd.acctg_pd_key_actuarial_adjusted / 100) as dev_year
