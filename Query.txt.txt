@@ -763,3 +763,13 @@ and metric_cd = 'GWP'
 and chartf_uw_year >= 2015
 and coalesce(trim(profile_name),'') = ''
 group by plcy_nbr;
+
+
+select plcy_nbr, bus_unit_chartf_cd, bus_unit_nme,
+case when coalesce(trim(profile_name),'') = '' then 'Blank' else 'Has profile' end as profile,
+sum(assigned_amt*natural_sign_positive_multiplier) as gwp
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings
+where metric_cd = 'GWP'
+and plcy_nbr in ('XFR0094903LI20A','XFR0097867PR20A','00287925012015ITMARHULL','00287925012016ITMARHULL','00287925012017ITMARHULL','XFR0088687PR20A','XFR0084411PR20A','XFR0053093PR20A','00288028012015ESINSFIN','00288028012016ESINSFIN','00288028012017ESINSFIN','00288152012019ESINSCARG','XFR0096179PR20A','XFR0088703PR20A')
+group by all
+order by plcy_nbr;
