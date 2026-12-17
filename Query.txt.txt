@@ -711,3 +711,6 @@ Hi Jayesh, 91009 recon (Property Multinational) is done at policy level. OASIS 1
 • 179 PriME-only policies: +8.08M
 • 131 policies in both but different: +4.97M net (incl. the ~10% FX-type difference on the FRINSPRO static policies, and FR00035043PR19A +16.8M)
 Next I'll check the top OASIS-only and PriME-only policies to see if any are the same business under different policy numbers.
+
+
+and ppm.plcy_nbr in ('XFR0062428PR18A','XFR0065674PR20A','XFR0057728PR20A','XFR0083081PR19A','XFR0048048PR17A','XFR0083081PR20A','XFR0048104PR15A','XFR0091158PR19A','XFR0083082PR19A','XFR0048009PR19A')
