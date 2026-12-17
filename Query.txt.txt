@@ -725,3 +725,12 @@ Hi Jayesh, 91009 recon at BU level by policy: OASIS 7,435.06M vs PriME 7,459.73M
 • 1,272 policies in both but different: −9.36M net (OASIS ~10% higher on French policies, likely FX)
 • 19 OASIS-only policies: +6.89M (negative bookings in OASIS with no PriME)
 The Property Multinational gap we saw earlier was an OBU mapping difference (Multinational in OASIS vs Captives/Domestic in PriME) and nets off at BU level. Next I'm checking the top PriME-only policies.
+
+
+
+select plcy_nbr, bus_unit_chartf_cd, bus_unit_nme, obu_nme, metric_cd,
+sum(assigned_amt*natural_sign_positive_multiplier) as amount
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings
+where plcy_nbr in ('XFR0094903LI20A','00287925022017ITMARCARG','00287925022015ITMARCARG','00287925022016ITMARCARG','00288152012018ESINSCARG','XFR0086247PR20A','00288152012017ESINSCARG','XFR0097867PR20A','00288152012016ESINSCARG','00288052012015ESINSHULL')
+group by all
+order by plcy_nbr;
