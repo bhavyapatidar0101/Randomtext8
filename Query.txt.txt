@@ -753,3 +753,13 @@ and chartf_uw_year >= 2015
 and profile_name is null;
 
 Hi Jayesh, I found one driver of the 91009 gap. In OASIS, 707 policies with 9.13M GWP in 91009 (UW 2015+) have a blank profile_name. Because of this, they don't match the profile mapping, premexclude comes back null, and the filter v.premexclude <> 0 drops them from the extraction (null <> 0 isn't true). For example, XFR0086247PR20A is in OASIS 91009 with GWP 1,245,566.11, exactly the PriME amount, but it shows as PriME-only in the recon because of this. Should unprofiled policies stay excluded by design, or should we keep them using coalesce(v.premexclude, 1) <> 0?
+
+
+select plcy_nbr,
+sum(assigned_amt*natural_sign_positive_multiplier) as amount
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings
+where bus_unit_chartf_cd = '91009'
+and metric_cd = 'GWP'
+and chartf_uw_year >= 2015
+and coalesce(trim(profile_name),'') = ''
+group by plcy_nbr;
