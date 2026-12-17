@@ -773,3 +773,9 @@ where metric_cd = 'GWP'
 and plcy_nbr in ('XFR0094903LI20A','XFR0097867PR20A','00287925012015ITMARHULL','00287925012016ITMARHULL','00287925012017ITMARHULL','XFR0088687PR20A','XFR0084411PR20A','XFR0053093PR20A','00288028012015ESINSFIN','00288028012016ESINSFIN','00288028012017ESINSFIN','00288152012019ESINSCARG','XFR0096179PR20A','XFR0088703PR20A')
 group by all
 order by plcy_nbr;
+
+
+
+Hi Aman, some context first: I'm reconciling GWP between OASIS and PriME for BU 91009 (AXA CS France), with Jayesh. At BU level, OASIS is 7,435.06M and PriME is 7,459.73M, a gap of +24.66M. Most policies match exactly.
+One pattern I found: on the older AXA CS policies numbered 00287… / 00288… (French, Italian and Spanish, e.g. 00287943012019FRINSPRO, 00287925012015ITMARHULL, 00288028012015ESINSFIN), OASIS is always exactly 1.10 × PriME. The ratio is 0.909 on every policy. For example, 00287943012019FRINSPRO is 44.38M in OASIS vs 40.33M in PriME. In OASIS many of these come through static adjustments.
+Since it's exactly 10% every time, it doesn't look like an exchange rate difference. It looks more like a fixed 10% uplift or loading applied on the OASIS side. Do you know if there's a 10% gross-up on AXA CS static adjustments or these legacy policies, and where it's applied?
