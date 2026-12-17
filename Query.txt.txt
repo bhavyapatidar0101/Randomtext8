@@ -717,3 +717,11 @@ and ppm.plcy_nbr in ('XFR0062428PR18A','XFR0065674PR20A','XFR0057728PR20A','XFR0
 
 
 Found the main driver of the 91009 gap. The top 10 "OASIS only" policies (25.4M of the 29.4M) do exist in PriME, in the same BU 91009, but under OBU Intl - Property Captives / Property Domestic, while OASIS has them under Property Multinational. The amounts match exactly policy by policy. So it's an OBU mapping difference, not missing premium. I'm re-running the recon at BU level (all OBUs) to confirm the net gap.
+
+
+Hi Jayesh, 91009 recon at BU level by policy: OASIS 7,435.06M vs PriME 7,459.73M, gap +24.66M (0.3%).
+• 66,867 of 69,017 policies match exactly (6,881M, 92% of premium).
+• 859 PriME-only policies: +27.13M (main driver)
+• 1,272 policies in both but different: −9.36M net (OASIS ~10% higher on French policies, likely FX)
+• 19 OASIS-only policies: +6.89M (negative bookings in OASIS with no PriME)
+The Property Multinational gap we saw earlier was an OBU mapping difference (Multinational in OASIS vs Captives/Domestic in PriME) and nets off at BU level. Next I'm checking the top PriME-only policies.
