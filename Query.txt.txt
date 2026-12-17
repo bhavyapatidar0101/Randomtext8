@@ -734,3 +734,10 @@ from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings
 where plcy_nbr in ('XFR0094903LI20A','00287925022017ITMARCARG','00287925022015ITMARCARG','00287925022016ITMARCARG','00288152012018ESINSCARG','XFR0086247PR20A','00288152012017ESINSCARG','XFR0097867PR20A','00288152012016ESINSCARG','00288052012015ESINSHULL')
 group by all
 order by plcy_nbr;
+
+
+
+Checked the top PriME-only policies in 91009:
+• Italian and Spanish policies (ITMARCARG, ESINSCARG, ESINSHULL) are in OASIS under BU 91005 (Italy) and 91054 (Spain), not 91009. So it's a BU mapping difference, not missing premium.
+• On these, PriME is ~9% lower than OASIS (ratio 0.91), the same as the French policies. All EUR, so it points to an FX rate difference.
+• XFR0086247PR20A is in OASIS in 91009 with the exact same GWP (1.25M) but is dropped by one of our OASIS extraction filters. Checking which one.
