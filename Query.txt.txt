@@ -714,3 +714,6 @@ Next I'll check the top OASIS-only and PriME-only policies to see if any are the
 
 
 and ppm.plcy_nbr in ('XFR0062428PR18A','XFR0065674PR20A','XFR0057728PR20A','XFR0083081PR19A','XFR0048048PR17A','XFR0083081PR20A','XFR0048104PR15A','XFR0091158PR19A','XFR0083082PR19A','XFR0048009PR19A')
+
+
+Found the main driver of the 91009 gap. The top 10 "OASIS only" policies (25.4M of the 29.4M) do exist in PriME, in the same BU 91009, but under OBU Intl - Property Captives / Property Domestic, while OASIS has them under Property Multinational. The amounts match exactly policy by policy. So it's an OBU mapping difference, not missing premium. I'm re-running the recon at BU level (all OBUs) to confirm the net gap.
