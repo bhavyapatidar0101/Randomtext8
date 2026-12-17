@@ -702,3 +702,12 @@ SUM(pts.sum_act_usd_amt * gwp_multiplier) AS Amount,
 pts.plcy_uw_year AS Vena_Accident_Year,
 pts.plcy_uw_year AS chartf_uw_year,
 pts.acctg_pd_year AS dev_year
+
+
+
+Hi Jayesh, 91009 recon (Property Multinational) is done at policy level. OASIS 1,015.61M vs PriME 999.23M, gap −16.37M.
+• 7,910 of 8,295 policies match exactly (734M).
+• 75 OASIS-only policies: −29.42M (mostly static adjustments with no PriME policy)
+• 179 PriME-only policies: +8.08M
+• 131 policies in both but different: +4.97M net (incl. the ~10% FX-type difference on the FRINSPRO static policies, and FR00035043PR19A +16.8M)
+Next I'll check the top OASIS-only and PriME-only policies to see if any are the same business under different policy numbers.
