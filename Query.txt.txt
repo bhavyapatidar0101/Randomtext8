@@ -790,3 +790,12 @@ from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings
 where plcy_nbr = '00287943012019FRINSPRO'
 and metric_cd = 'GWP'
 group by plcy_nbr;
+
+
+
+
+select plcy_nbr, bus_unit_chartf_cd, metric_cd,
+sum(assigned_amt*natural_sign_positive_multiplier) as amount
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings
+where plcy_nbr in ('XFR0094903LI20A','XFR0097867PR20A')
+group by all;
