@@ -814,3 +814,15 @@ where plcy_nbr = 'CRS7420793'
 and metric_cd = 'GWP'
 group by all
 order by amount desc;
+
+
+select assigned_amt*natural_sign_positive_multiplier as amt,
+count(*) as times
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings
+where plcy_nbr = 'CRS7420793'
+and metric_cd = 'GWP'
+group by 1
+having count(*) > 1
+order by amt desc;
+
+
