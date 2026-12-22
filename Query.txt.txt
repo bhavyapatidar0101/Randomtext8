@@ -803,3 +803,14 @@ group by all;
 
 
 Before I extract at policy level: in the recon pivot, the WINS rows for NA Construction 72020/73140 have no bridging items at all, only PriME source vs OASIS source. The bridges in those BUs are all on CH Genius Web ADI. So the 112M is entirely source data. Is it okay if I do the policy-level comparison on the source extractions for this slice, or do you want me to wait for the bridge query?"
+
+
+
+select profile_name, dim_src_key, src_sys_nme,
+count(*) as row_cnt,
+sum(assigned_amt*natural_sign_positive_multiplier) as amount
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings
+where plcy_nbr = 'CRS7420793'
+and metric_cd = 'GWP'
+group by all
+order by amount desc;
