@@ -837,3 +837,17 @@ and chartf_uw_year between 2015 and 2020
 and (plcy_nbr like 'CSR%' or plcy_nbr like 'CRS%')
 group by all
 order by amount desc;
+
+
+
+select profile_name,
+count(distinct plcy_nbr) as policies,
+sum(assigned_amt*natural_sign_positive_multiplier) as amount
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings
+where metric_cd = 'GWP'
+and bus_unit_chartf_cd in ('72020','73140')
+and upper(src_sys_nme) = 'WINS'
+and chartf_uw_year between 2015 and 2020
+and (plcy_nbr like 'CSR%' or plcy_nbr like 'CRS%')
+group by all
+order by amount desc;
