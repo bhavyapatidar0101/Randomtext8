@@ -859,3 +859,11 @@ and upper(s.src_sys_nme) = 'WINS'
 and (upper(s.plcy_nbr) like 'CSR742%' or upper(s.plcy_nbr) like 'CRS742%')
 and upper(s.profile_name) in ('NACONSTR_SDI_RETRO','NACONSTR_SDI_DEDUCTIBLE')
 and s.chartf_uw_year between 2015 and 2020
+
+
+Hi Jayesh, quick update on the NA Construction SDI bridge:
+• The bridging cell matches the policy extraction: 49 policies, 258.4M in OASIS.
+• But PriME also has 146.3M of the same policies, so the actual gap is only 112M.
+• If I bridge the full 258M, NA Construction flips from −112M to +146M (over-bridged).
+• Suggestion: net it inside the bridge (OASIS +258M, PriME −146M = +112M), so it brings the gap to 0. The PriME column in the recon stays unchanged.
+Shall I go ahead with that?
