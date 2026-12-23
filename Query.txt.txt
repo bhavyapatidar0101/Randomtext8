@@ -851,3 +851,11 @@ and chartf_uw_year between 2015 and 2020
 and (plcy_nbr like 'CSR%' or plcy_nbr like 'CRS%')
 group by all
 order by amount desc;
+
+
+and s.bus_unit_chartf_cd in ('72020','73140')
+and upper(s.obu_nme) = 'NA - CONSTRUCTION'
+and upper(s.src_sys_nme) = 'WINS'
+and (upper(s.plcy_nbr) like 'CSR742%' or upper(s.plcy_nbr) like 'CRS742%')
+and upper(s.profile_name) in ('NACONSTR_SDI_RETRO','NACONSTR_SDI_DEDUCTIBLE')
+and s.chartf_uw_year between 2015 and 2020
