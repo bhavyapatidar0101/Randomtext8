@@ -867,3 +867,7 @@ Hi Jayesh, quick update on the NA Construction SDI bridge:
 • If I bridge the full 258M, NA Construction flips from −112M to +146M (over-bridged).
 • Suggestion: net it inside the bridge (OASIS +258M, PriME −146M = +112M), so it brings the gap to 0. The PriME column in the recon stays unchanged.
 Shall I go ahead with that?
+
+
+
+=IF(OR(LEFT(L2,3)="CSR",LEFT(L2,3)="CRS"),"SDI (CSR/CRS)","Other policies")
