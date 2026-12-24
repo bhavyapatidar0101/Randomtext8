@@ -917,3 +917,10 @@ group by all
 having sum(pts.sum_act_usd_amt * gwp_multiplier) <> 0;
 
 
+select column_name
+from edw_conformance_prd_lpl.information_schema.columns
+where table_schema = 'dw_xle'
+and table_name = 't_f_xle_policy_transaction_detail_as_is'
+and (lower(column_name) like '%curr%'
+  or lower(column_name) like '%ccy%'
+  or lower(column_name) like '%rate%');
