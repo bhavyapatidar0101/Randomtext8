@@ -1,3 +1,9 @@
+The 2.95M in WINS is all in NA Programs, UW 2020, on 72010 (−1.58), 73010 (−0.92) and 71020 (−0.45). It's not currency: the conformance data is one currency, with orig = trans. UW 2020 is the only year with the 'J. Conformance' bridge (−51.40M on 72010). By dev year, the sources book the business in different years (dev 2020: +49.76M, dev 2021: −51.84M), and after those offset, 1.58M remains. So the 2.95M is a small mismatch between the UW 2020 Programs bridges (Programs Adjustments + Conformance) and OASIS, about 0.2% of the Programs bridging. Should I check it at policy level, or is this small enough to leave as a known residual?
+
+
+
+
+
 %sql
 with p as (
 select cd.bus_unit_chartf_cd as bu, ppm.plcy_nbr,
