@@ -1,3 +1,32 @@
+create or replace temp view pc_91009_all as
+select 'D. OASIS' as Bridge, 'OASIS' as Sub_Bridge,
+plcy_nbr, src_sys_nme, Profile_Validity, sub_category, chartf_uw_year, dev_year,
+-1 * Amount / 1000000 as Recon_Amount
+from pc_91009_oasis
+union all
+select 'A. PriME', 'PriME',
+plcy_nbr, src_sys_nme, Profile_Validity, sub_category, chartf_uw_year, dev_year,
+Recon_Amount
+from pc_91009_prime
+union all
+select 'B. Business Addition', 'Missing Manual Adjustments in PriME (static)',
+plcy_nbr, src_sys_nme, Profile_Validity, sub_category, chartf_uw_year, dev_year,
+Amount / 1000000
+from pc_91009_adj
+union all
+select 'C. Business Deletion', 'OASIS Exclusion (Fronting/Internal)',
+plcy_nbr, src_sys_nme, Profile_Validity, sub_category, chartf_uw_year, dev_year,
+-1 * Amount / 1000000
+from pc_91009_excl
+union all
+select 'C. Business Deletion', 'OASIS Exclusion denorm (Fronting/Internal)',
+plcy_nbr, src_sys_nme, Profile_Validity, sub_category, chartf_uw_year, dev_year,
+-1 * Amount / 1000000
+from pc_91009_denorm;
+
+
+
+
 The 2.95M in WINS is all in NA Programs, UW 2020, on 72010 (−1.58), 73010 (−0.92) and 71020 (−0.45). It's not currency: the conformance data is one currency, with orig = trans. UW 2020 is the only year with the 'J. Conformance' bridge (−51.40M on 72010). By dev year, the sources book the business in different years (dev 2020: +49.76M, dev 2021: −51.84M), and after those offset, 1.58M remains. So the 2.95M is a small mismatch between the UW 2020 Programs bridges (Programs Adjustments + Conformance) and OASIS, about 0.2% of the Programs bridging. Should I check it at policy level, or is this small enough to leave as a known residual?
 
 
