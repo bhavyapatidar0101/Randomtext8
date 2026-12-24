@@ -924,3 +924,11 @@ and table_name = 't_f_xle_policy_transaction_detail_as_is'
 and (lower(column_name) like '%curr%'
   or lower(column_name) like '%ccy%'
   or lower(column_name) like '%rate%');
+
+
+select bu.bus_unit_chartf_cd,
+ptd.curr_orig_id,
+ptd.curr_trans_id,
+count(*) as row_cnt,
+sum(ptd.ptd_orig_amt)/1000000 as orig_m,
+sum(ptd.ptd_trans_amt)/1000000 as trans_m
