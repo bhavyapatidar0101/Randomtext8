@@ -967,3 +967,7 @@ ptd.curr_trans_id,
 count(*) as row_cnt,
 sum(ptd.ptd_orig_amt)/1000000 as orig_m,
 sum(ptd.ptd_trans_amt)/1000000 as trans_m
+
+
+
+"I rebuilt 91009 at policy level with all bridges, and it ties to the recon exactly (976.47M). 943M of the gap is in the 5,334 static-adjustment policies. These policies are in PriME: 1,017.9M with a Valid profile, plus 429.8M flagged Invalid Profile, which the recon's Valid filter excludes. The other 12.0M of invalid PriME is on policies that only exist as invalid. In total PriME has ~1,448M for the static policies against OASIS 1,481M, a difference of ~33M (2.3%). So the static bridge (1,406.8M) overstates the gap. Dropping it, and including PriME's invalid-profile rows, brings 91009 from 976M to roughly 12M. Shall I run the same check for 91003 and 91008?"
