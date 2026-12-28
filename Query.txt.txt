@@ -1,3 +1,37 @@
+select
+round(sum(case when Profile_Validity = 'Valid Profile'
+               then Recon_Amount else 0 end), 2) as recon_as_is,
+
+round(sum(case when Profile_Validity = 'Valid Profile'
+                and Bridge <> 'B. Business Addition'
+               then Recon_Amount else 0 end), 2) as without_static_bridge,
+
+round(sum(case when Bridge = 'A. PriME' then Recon_Amount
+               when Profile_Validity = 'Valid Profile'
+                and Bridge in ('C. Business Deletion','D. OASIS') then Recon_Amount
+               else 0 end), 2) as without_bridge_plus_invalid_prime
+from pc_91009_all;
+
+
+
+
+create or replace temp view pc_91009_nobridge as
+select plcy_nbr, Bridge, Profile_Validity, sub_category, chartf_uw_year, Recon_Amount
+from pc_91009_all
+where Bridge = 'A. PriME'
+   or (Profile_Validity = 'Valid Profile' and Bridge in ('C. Business Deletion','D. OASIS'));
+
+select plcy_nbr,
+round(sum(case when Bridge = 'A. PriME' then Recon_Amount else 0 end), 4) as prime_all,
+round(sum(case when Bridge = 'D. OASIS' then Recon_Amount else 0 end), 4) as oasis,
+round(sum(case when Bridge = 'C. Business Deletion' then Recon_Amount else 0 end), 4) as deletion,
+round(sum(Recon_Amount), 4) as gap
+from pc_91009_nobridge
+group by plcy_nbr
+order by abs(sum(Recon_Amount)) desc;
+
+
+
 create or replace temp view pc_91009_all as
 select 'D. OASIS' as Bridge, 'OASIS' as Sub_Bridge,
 plcy_nbr, src_sys_nme, Profile_Validity, sub_category, chartf_uw_year, dev_year,
