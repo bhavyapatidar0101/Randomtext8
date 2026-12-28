@@ -1,3 +1,13 @@
+select bu_chartf_cd, src_sys_nme, chartf_uw_year, dev_year,
+       round(sum(assigned_amt*natural_sign_positive_multiplier)/1000000, 4) as amt_m,
+       count(*) as row_cnt
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings
+where plcy_nbr = 'XDE0045088LI20A'
+group by all
+order by dev_year;
+
+
+
 select Bridge, Sub_Bridge, src_sys_nme, obu_nme, Profile_Validity,
        chartf_uw_year, dev_year, sub_category, row_cnt,
        round(Recon_Amount, 4) as Recon_Amount
