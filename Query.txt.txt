@@ -1,3 +1,12 @@
+select Bridge, Sub_Bridge, src_sys_nme, obu_nme, Profile_Validity,
+       chartf_uw_year, dev_year, sub_category, row_cnt,
+       round(Recon_Amount, 4) as Recon_Amount
+from pc_91003_all
+where plcy_nbr = 'XDE0045088LI20A'
+order by Bridge;
+
+
+
 select plcy_nbr,
 count(*) as row_cnt,
 round(sum(case when Bridge = 'B. Business Addition' then Recon_Amount else 0 end), 4) as static_bridge,
