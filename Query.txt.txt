@@ -1,3 +1,12 @@
+select plcy_nbr,
+count(*) as row_cnt,
+round(sum(Recon_Amount), 4) as gap
+from pc_91009_all
+group by plcy_nbr
+order by abs(sum(Recon_Amount)) desc;
+
+
+
 create or replace temp view pc_91009_all as
 with base as (
 
