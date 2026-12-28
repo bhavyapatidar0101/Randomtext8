@@ -1,3 +1,11 @@
+select 'adj' as v, round(sum(Amount)/1000000,2) as m from pc_91009_adj
+union all
+select 'excl', round(sum(Amount)/1000000,2) from pc_91009_excl
+union all
+select 'denorm', round(sum(Amount)/1000000,2) from pc_91009_denorm;
+
+
+
 select
 round(sum(case when Profile_Validity = 'Valid Profile'
                then Recon_Amount else 0 end), 2) as recon_as_is,
