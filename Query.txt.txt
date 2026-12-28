@@ -1,3 +1,5 @@
+Found the reason for the Web ADI gaps (CH Genius Web ADI 4.21M, Other Web ADI −2.04M). The gap is only in recent bookings (dev year 2026, UW 2024–2026); older years net to 0. The OASIS cell uses the profile mapping with res_qtr = 4, val_flag = 1 and the premexclude filter, but the Adjustments Data cell uses res_qtr = 3, val_flag = 0 and no premexclude filter. So recent Web ADI rows with new or changed profiles are treated differently in the bridge than in OASIS. Shall I align the Adjustments cell to the same mapping as cell 1 (res_qtr 4, val_flag 1, plus premexclude) and re-run to confirm the Web ADI goes to 0?
+
 select plcy_nbr,
 count(*) as row_cnt,
 round(sum(Recon_Amount), 4) as gap
