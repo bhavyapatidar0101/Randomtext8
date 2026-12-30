@@ -1,0 +1,26 @@
+select ppm.plcy_nbr,
+       pts.plcy_uw_year,
+       pts.acctg_pd_year,
+       cd.org_uw_id,
+       cd.org_lob_id,
+       round(sum(pts.sum_act_usd_amt * gwp_multiplier)/1000000, 4) as amount_m
+from current_policy_transaction_summary pts
+join current_coverage_detail cd
+  on  pts.plcy_id          = cd.plcy_id
+  and pts.cvrg_id          = cd.cvrg_id
+  and pts.plcy_cvrg_grp_id = cd.plcy_cvrg_grp_id
+  and pts.org_lob_id       = cd.org_lob_id
+  and pts.risk_loc_id      = cd.risk_loc_id
+  and pts.org_uw_id        = cd.org_uw_id
+  and pts.rclass_id        = cd.rclass_id
+join current_policy ppm
+  on pts.plcy_id = ppm.plcy_id
+where ifnull(pts.acctg_pd_year,1900)*100 + ifnull(pts.acctg_pd_month,1) <= 202608
+  and pts.plcy_uw_year >= 2015
+  and cd.bus_unit_chartf_cd is null
+  and upper(ppm.src_sys_nme) = 'CH GENIUS'
+  and ppm.plcy_exclude_ind = 0
+  and pts.trans_exclude_ind = 0
+group by all
+having sum(pts.sum_act_usd_amt * gwp_multiplier) <> 0
+order by abs(sum(pts.sum_act_usd_amt * gwp_multiplier)) desc;
