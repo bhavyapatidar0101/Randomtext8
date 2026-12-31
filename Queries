@@ -1,4 +1,18 @@
 select
+  upper(s.RIType) as ri_type,
+  sum(s.assigned_amt * s.natural_sign_positive_multiplier) as oasis_cwp
+from edw_sisad_prd_lpl.oasis.actuarial_sub_database_insurance_202608_bookings s
+where s.dim_src_key = 1
+and upper(s.src_sys_nme) not like '%WEB ADI%'
+and upper(s.src_sys_nme) not like '%MANUAL%'
+and upper(s.metric_cd) = 'CWP'
+and upper(s.RIType) in ('FAC','CAP')
+and s.chartf_uw_year >= 2015
+group by all
+order by 1
+
+
+select
   pts.ri_cont_treaty_fac_captive_cd as ri_type,
   sum(pts.sum_act_usd_amt * pts.ceded_fac_prem_multiplier) as fac_cwp,
   sum(pts.sum_act_usd_amt * pts.ceded_captive_written_prem_multiplier) as cap_cwp
