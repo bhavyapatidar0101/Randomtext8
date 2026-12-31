@@ -1,3 +1,15 @@
+import os
+
+base = "/Volumes/workspace/bronze/landing"
+run_date = "2026-12-31"
+
+os.makedirs(f"{base}/pricing", exist_ok=True)
+os.makedirs(f"{base}/reserving", exist_ok=True)
+
+pricing.to_csv(f"{base}/pricing/pricing_{run_date}.csv", index=False)
+reserving.to_csv(f"{base}/reserving/reserving_{run_date}.csv", index=False)
+
+
 print("Pricing rows:", len(pricing))
 print("Reserving rows:", len(reserving))
 print("Unique policies:", reserving["policy_id"].nunique())
