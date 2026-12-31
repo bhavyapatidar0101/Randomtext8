@@ -1,1 +1,19 @@
+import random
+import pandas as pd
+
+random.seed(42)
+units = ["Property", "Casualty", "Marine", "Cyber"]
+
+rows = []
+for i in range(1, 1001):
+    rows.append({
+        "policy_id": f"POL{i:05d}",
+        "business_unit": random.choice(units),
+        "uw_year": random.choice([2024, 2025, 2026]),
+        "gwp": round(random.uniform(1000, 100000), 2),
+        "updated_at": "2026-12-31"
+    })
+
+pricing = pd.DataFrame(rows)
+display(pricing)
 
