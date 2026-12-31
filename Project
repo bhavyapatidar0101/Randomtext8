@@ -1,3 +1,10 @@
+print("Pricing rows:", len(pricing))
+print("Reserving rows:", len(reserving))
+print("Unique policies:", reserving["policy_id"].nunique())
+print("Null BU:", reserving["business_unit"].isna().sum())
+
+
+
 reserving = pricing.copy()
 
 # 1. Wrong amount: 50 policies are 10% higher
