@@ -1,3 +1,15 @@
+select
+  pts.ri_cont_treaty_fac_captive_cd as ri_type,
+  sum(pts.sum_act_usd_amt * pts.ceded_fac_prem_multiplier) as fac_cwp,
+  sum(pts.sum_act_usd_amt * pts.ceded_captive_written_prem_multiplier) as cap_cwp
+from axiom_etl_prd_lpl.prime_core.current_policy_transaction_summary pts
+where ifnull(pts.acctg_pd_year,1900) * 100 + ifnull(pts.acctg_pd_month,1) <= 202608
+and pts.plcy_uw_year >= 2015
+group by all
+order by 1
+
+
+
 select ppm.plcy_nbr,
        pts.plcy_uw_year,
        pts.acctg_pd_year,
